@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="tienda">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="categoria" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="producto" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="nombre" type="xs:string" />
+                                        <xs:element name="modelo" type="xs:string" />
+                                        <xs:element name="cantidad" type="tipo_cantidad"/>
+                                        <xs:element name="precio">
+                                            <xs:complexType>
+                                                <xs:simpleContent>
+                                                    <xs:extension base="xs:string">
+                                                        <xs:attribute name="moneda" use="required"
+                                                            fixed="euro" />
+                                                    </xs:extension>
+                                                </xs:simpleContent>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="imagen" type="xs:string" />
+                                    </xs:sequence>
+                                    <xs:attribute name="id" type="tipo_id" use="required" />
+                                    <xs:attribute name="marca" type="tipo_marca" use="required" />
+                                    <xs:attribute name="url" use="required" />
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="id" use="required" />
+                        <xs:attribute name="nombre" use="required" />
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:simpleType name="tipo_marca">
+
+        <xs:restriction base="xs:string">
+        <xs:enumeration value="nike"/>
+        <xs:enumeration value="addidas"/>
+        <xs:enumeration value="rinat"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="tipo_cantidad">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="40"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="tipo_id">
+        <xs:restriction base="xs:ID">
+            <xs:pattern value="[bg][0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+</xs:schema>

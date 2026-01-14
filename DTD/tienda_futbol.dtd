@@ -1,0 +1,18 @@
+<!ELEMENT tienda (categoria+)>
+
+<!ELEMENT categoria (producto+)>
+<!ATTLIST categoria id ID #REQUIRED nombre CDATA #REQUIRED>
+
+<!ELEMENT producto (nombre, modelo, cantidad, precio, iva, descuento, imagen)>
+<!ATTLIST producto id ID #REQUIRED marca (nike | addidas | rinat) #REQUIRED url CDATA #IMPLIED>
+
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT modelo (#PCDATA)>
+<!ELEMENT cantidad (#PCDATA)>
+
+<!ELEMENT precio (#PCDATA)>
+<!ATTLIST precio moneda (euro | dolar) "euro">
+
+<!ELEMENT iva (#PCDATA)>
+<!ELEMENT descuento (#PCDATA)>
+<!ELEMENT imagen (#PCDATA)>
