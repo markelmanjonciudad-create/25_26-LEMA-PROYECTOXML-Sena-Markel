@@ -15,23 +15,26 @@
                                         <xs:element name="precio">
                                             <xs:complexType>
                                                 <xs:simpleContent>
-                                                    <xs:extension base="xs:string">
+                                                    <xs:extension base="xs:decimal">
                                                         <xs:attribute name="moneda" use="required"
-                                                            fixed="euro" />
+                                                                      fixed="euro" />
                                                     </xs:extension>
                                                 </xs:simpleContent>
                                             </xs:complexType>
                                         </xs:element>
+                                        <xs:element name="iva" type="xs:integer" />
+                                        <xs:element name="descuento" type="xs:integer"/>
                                         <xs:element name="imagen" type="xs:string" />
                                     </xs:sequence>
+                                    
                                     <xs:attribute name="id" type="tipo_id" use="required" />
                                     <xs:attribute name="marca" type="tipo_marca" use="required" />
-                                    <xs:attribute name="url" use="required" />
+                                    <xs:attribute name="url" use="required" type="xs:anyURI" />
                                 </xs:complexType>
                             </xs:element>
                         </xs:sequence>
                         <xs:attribute name="id" use="required" />
-                        <xs:attribute name="nombre" use="required" />
+                        <xs:attribute name="nombre"/>
                     </xs:complexType>
                 </xs:element>
             </xs:sequence>
@@ -39,19 +42,20 @@
     </xs:element>
     
     <xs:simpleType name="tipo_marca">
-
         <xs:restriction base="xs:string">
-        <xs:enumeration value="nike"/>
-        <xs:enumeration value="addidas"/>
-        <xs:enumeration value="rinat"/>
+            <xs:enumeration value="nike"/>
+            <xs:enumeration value="addidas"/>
+            <xs:enumeration value="rinat"/>
         </xs:restriction>
     </xs:simpleType>
+
     <xs:simpleType name="tipo_cantidad">
         <xs:restriction base="xs:integer">
             <xs:minInclusive value="0"/>
             <xs:maxInclusive value="40"/>
         </xs:restriction>
     </xs:simpleType>
+
     <xs:simpleType name="tipo_id">
         <xs:restriction base="xs:ID">
             <xs:pattern value="[bg][0-9]{3}"/>
